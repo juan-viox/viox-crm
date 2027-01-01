@@ -1,15 +1,19 @@
 import { NextResponse } from 'next/server'
 import { createServerSupabaseClient } from '@/lib/supabase/server'
 import { getOrgId } from '@/lib/utils'
+import { requireStaff } from '@/lib/require-staff'
 import { contactName, getVoiceOutboundConfig } from '@/lib/voice-integration'
 
 /**
  * POST /api/v1/voice/call  { contact_id }
  * Starts an outbound call from the configured VioX Voice agent to the contact.
- * Requires a signed-in CRM user. 404 when the integration is not configured.
+ * Staff only. 404 when the integration is not configured.
  */
 export async function POST(request: Request) {
   try {
+    const denied = await requireStaff()
+    if (denied) return denied
+
     const config = getVoiceOutboundConfig()
     if (!config) {
       return NextResponse.json({ error: 'VioX Voice integration is not configured' }, { status: 404 })
