@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { createServerSupabaseClient } from '@/lib/supabase/server'
 import { getOrgId } from '@/lib/utils'
 import { requireStaff } from '@/lib/require-staff'
-import { contactName, getVoiceOutboundConfig } from '@/lib/voice-integration'
+import { contactName, getVoiceOutboundConfig, toE164 } from '@/lib/voice-integration'
 
 /**
  * POST /api/v1/voice/call  { contact_id }
@@ -43,6 +43,10 @@ export async function POST(request: Request) {
     if (!contact.phone) {
       return NextResponse.json({ error: 'Contact has no phone number' }, { status: 400 })
     }
+    const toNumber = toE164(contact.phone)
+    if (!toNumber) {
+      return NextResponse.json({ error: 'Contact phone number is not dialable. Use the form +1 732 555 0100' }, { status: 400 })
+    }
 
     const res = await fetch(`${config.apiUrl}/v1/convai/twilio/outbound-call`, {
       method: 'POST',
@@ -53,7 +57,7 @@ export async function POST(request: Request) {
       body: JSON.stringify({
         agent_id: config.agentId,
         agent_phone_number_id: config.phoneNumberId,
-        to_number: contact.phone,
+        to_number: toNumber,
         conversation_initiation_client_data: {
           dynamic_variables: {
             contact_name: contactName(contact),
