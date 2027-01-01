@@ -106,7 +106,7 @@ Endpoints called by VioX Voice (header `x-api-key`; phone numbers match on their
 - `POST /api/v1/agent-tools/appointment` -- `{ phone? | contact_id?, title, start, duration_minutes?, notes? }` -> `{ appointment_id, start, end }` (shows on the Calendar as a meeting)
 - `POST /api/v1/ingest/voice-call` -- post-call log. Accepts `SITE_API_KEY` or `VOICE_AGENT_API_KEY`. Body `{ phone, callerName, duration, transcript, agentId }` plus optional `conversationId`, `summary`, `direction`, `email`, `data`, `startedAt`, `status`; repeated posts with the same `conversationId` update one activity.
 
-Endpoint used by the CRM UI (signed-in user):
+Endpoint used by the CRM UI (signed-in staff):
 
 - `POST /api/v1/voice/call` -- `{ contact_id }`; calls VioX Voice `POST /v1/convai/twilio/outbound-call` and logs an "AI call started" activity.
 
