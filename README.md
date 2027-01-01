@@ -108,7 +108,7 @@ Endpoints called by VioX Voice (header `x-api-key`; phone numbers match on their
 
 Endpoint used by the CRM UI (signed-in staff):
 
-- `POST /api/v1/voice/call` -- `{ contact_id }`; calls VioX Voice `POST /v1/convai/twilio/outbound-call` and logs an "AI call started" activity.
+- `POST /api/v1/voice/call` -- `{ contact_id }`; calls VioX Voice `POST /v1/convai/twilio/outbound-call` and logs an "AI call started" activity. Numbers are dialed in E.164 form; 10-digit numbers without a `+` are treated as US (+1), so save other countries' numbers with `+` and the country code.
 
 ## Features
 

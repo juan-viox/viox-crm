@@ -102,6 +102,15 @@ export function phoneKey(phone: string | null | undefined): string | null {
   return digits.slice(-10)
 }
 
+/** E.164 number for dialing; bare 10-digit numbers are taken as US. Null if undialable. */
+export function toE164(phone: string): string | null {
+  const digits = phone.replace(/\D/g, '')
+  if (phone.trim().startsWith('+')) return /^[1-9]\d{7,14}$/.test(digits) ? `+${digits}` : null
+  if (digits.length === 10) return `+1${digits}`
+  if (digits.length === 11 && digits.startsWith('1')) return `+${digits}`
+  return null
+}
+
 export type ContactRow = {
   id: string
   first_name: string
