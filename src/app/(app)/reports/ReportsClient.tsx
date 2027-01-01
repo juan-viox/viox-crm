@@ -273,10 +273,8 @@ export default function ReportsClient({
     const monthMap: Record<string, number> = {}
     months.forEach((m) => (monthMap[m] = 0))
     filteredActivities.forEach((a) => {
-      const key = new Date(a.created_at).toLocaleString('en-US', { month: 'Short', year: '2-digit' })
-      // Fix: use same format
-      const key2 = new Date(a.created_at).toLocaleString('en-US', { month: 'short', year: '2-digit' })
-      if (monthMap[key2] !== undefined) monthMap[key2]++
+      const key = new Date(a.created_at).toLocaleString('en-US', { month: 'short', year: '2-digit' })
+      if (monthMap[key] !== undefined) monthMap[key]++
     })
     return months.map((m) => ({ month: m, activities: monthMap[m] }))
   }, [filteredActivities, filterDate])
